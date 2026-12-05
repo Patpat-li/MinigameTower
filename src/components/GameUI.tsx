@@ -59,7 +59,7 @@ export default function GameUI({
       </div>
     </aside>
 
-    <aside className="tower-details">
+    <aside className={`tower-details ${selected ? 'tower-details-selected' : 'tower-details-empty'}`}>
       {selected ? <>
         <div className="panel-heading"><span>UNIT CONFIGURATION</span><small>LVL {selected.level} / 3</small></div>
         <h3>{TOWER_DATA[selected.type].name}</h3>

@@ -297,6 +297,26 @@ function CameraShake({ shake }: { shake: { current: number } }) {
   return null;
 }
 
+function ResponsiveCamera() {
+  const { camera, size } = useThree();
+  useEffect(() => {
+    if (!(camera instanceof Object)) return;
+    const compact = size.width < 700;
+    const portrait = size.height > size.width;
+    if ('position' in camera && 'fov' in camera) {
+      if (compact) {
+        camera.position.set(portrait ? -5.5 : -7.5, portrait ? 25 : 21, portrait ? 23 : 19);
+        (camera as { fov: number }).fov = portrait ? 48 : 45;
+      } else {
+        camera.position.set(-6.5, 18, 16);
+        (camera as { fov: number }).fov = 45;
+      }
+      camera.updateProjectionMatrix();
+    }
+  }, [camera, size.height, size.width]);
+  return null;
+}
+
 function BuildPad({
   node, occupied, onPlaceTower
 }: {
@@ -354,6 +374,7 @@ function Battlefield({ towers, enemies, projectiles, selectedTower, onSelectTowe
 
 export default function GameScene(props: Props) {
   return <Canvas shadows camera={{ position: [-6.5, 18, 16], fov: 45 }} dpr={[1, 1.5]}>
+    <ResponsiveCamera />
     <Battlefield {...props} />
   </Canvas>;
 }
